@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {newProduct,load,active,removeProduct,merge,progress} from "../js/store.js";
+import {link,newProduct,load,active,removeProduct,merge,progress} from "../js/store.js";
 import {I18N,PHD,EX,EXAMPLE} from "../js/content.js";
 
 test("first visit starts with the example product",()=>{
@@ -27,6 +27,10 @@ test("loading a backup never overwrites a product",()=>{
 test("wrong fields from a file are dropped",()=>{
   const p=newProduct({meta:{name:5,date:"soon"},steps:{evil:{done:true}},custom:[null,{ph:"p9",t:"x"}],notes:"no"});
   assert.equal(p.meta.name,"");assert.equal(p.meta.date,"");assert.deepEqual(p.steps,{});assert.equal(p.custom.length,0);assert.deepEqual(p.notes,[]);
+});
+test("only web addresses become links",()=>{
+  assert.equal(link("example.com/a"),"https://example.com/a");assert.equal(link("http://x.de"),"http://x.de");
+  for(const bad of ["javascript:alert(1)","data:text/html,x","",null,"https:// a"])assert.equal(link(bad),"");
 });
 test("progress counts own steps too",()=>{
   const n=PHD.flatMap(p=>p.s).length,p=newProduct({steps:{p1s1:{done:true}},custom:[{ph:"p1",t:"x",done:true}]});

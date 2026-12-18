@@ -7,6 +7,8 @@ const str=(v,max=5000)=>typeof v==="string"?v.slice(0,max):"";
 const num=v=>Number.isFinite(v)?v:0;
 const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
 const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+// Only web addresses become links; "example.com" is completed to https.
+export const link=v=>{const u=str(v,500).trim();if(!u)return "";const full=/^[a-z][a-z\d+.-]*:/i.test(u)?u:"https://"+u;return /^https?:\/\/[^\s/]+/i.test(full)?full:""};
 const status=s=>({done:!!s.done,doing:!!s.doing&&!s.done,at:num(s.at),note:str(s.note)});
 
 // Every product goes through here, also one from a backup file, so the page can trust its fields.
@@ -14,7 +16,7 @@ export function newProduct(p={}){
   const m=obj(p.meta),steps={};
   for(const [k,s] of Object.entries(obj(p.steps)))if(/^p[1-7]s\d+$/.test(k))steps[k]=status(obj(s));
   return {id:str(p.id,40)||uid(),
-    meta:{name:str(m.name,80),pitch:str(m.pitch),roles:str(m.roles),split:str(m.split),date:/^\d{4}-\d\d-\d\d$/.test(m.date)?m.date:"",repo:str(m.repo,500)},
+    meta:{name:str(m.name,80),pitch:str(m.pitch),roles:str(m.roles),split:str(m.split),date:/^\d{4}-\d\d-\d\d$/.test(m.date)?m.date:"",demo:link(m.demo),repo:link(m.repo)},
     steps,
     custom:arr(p.custom).filter(c=>/^p[1-7]$/.test(c.ph)).map(c=>({id:str(c.id,40)||uid(),ph:c.ph,t:str(c.t,300),ts:num(c.ts),...status(c)})),
     notes:arr(p.notes).map(n=>({id:str(n.id,40)||uid(),text:str(n.text,20000),tag:str(n.tag,20),ts:num(n.ts)||Date.now(),...(n.editedAt?{editedAt:num(n.editedAt)}:{})})),

@@ -1,6 +1,6 @@
 // The page: shows the active product and writes every change to localStorage.
 import {I18N,TAGS as TAGK,PHD,EX,EXAMPLE} from "./content.js";
-import {KEY,uid,newProduct,load,active,removeProduct,merge,progress} from "./store.js";
+import {KEY,uid,newProduct,load,active,removeProduct,merge,progress,link} from "./store.js";
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -29,6 +29,7 @@ function renderHead(){
   const a=allSteps(),d=a.filter(x=>x.done).length,m=st.meta;
   $("#pname").textContent=m.name||t("defName");
   $("#ppitch").textContent=m.pitch||t("defPitch");
+  $("#plinks").innerHTML=[[m.demo,"openDemo"],[m.repo,"openCode"]].filter(x=>x[0]).map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${t(x[1])} ↗</a>`).join("");
   $("#sPct").textContent=(a.length?Math.round(d/a.length*100):0)+"%";
   $("#sStep").textContent=d+"/"+a.length;
   let days="?";if(m.date){const n=new Date();n.setHours(0,0,0,0);const [y,mo,da]=m.date.split("-").map(Number);days=Math.round((new Date(y,mo-1,da)-n)/864e5)}
@@ -74,7 +75,7 @@ function renderLinks(){
   const l=[...st.links].sort((a,b)=>(b.ts||0)-(a.ts||0));
   $("#links").innerHTML=l.length?l.map(x=>card(t("own"),x.title,x.url,x.note||"",x.id)).join(""):`<p class="empty">${t("noLinks")}</p>`;
 }
-function fillProj(){const m=st.meta;if(document.activeElement?.closest("#projForm"))return;$("#fName").value=m.name||"";$("#fPitch").value=m.pitch||"";$("#fRoles").value=m.roles||"";$("#fSplit").value=m.split||"";$("#fDate").value=m.date||"";$("#fRepo").value=m.repo||"";}
+function fillProj(){const m=st.meta;if(document.activeElement?.closest("#projForm"))return;$("#fName").value=m.name||"";$("#fPitch").value=m.pitch||"";$("#fRoles").value=m.roles||"";$("#fSplit").value=m.split||"";$("#fDate").value=m.date||"";$("#fDemo").value=m.demo||"";$("#fRepo").value=m.repo||"";}
 function render(){renderProducts();renderHead();renderRoute();if(openNote===null||!document.getElementById("nb"))renderPhase();renderNotes();renderLinks();fillProj();}
 
 function stepRec(id,c){return {...(c?st.custom.find(x=>x.id===id):st.steps[id])}}
@@ -96,7 +97,7 @@ $("#bMail").addEventListener("click",()=>{const to=$("#mTo").value.trim();if(!/^
   const sub=$("#mSub").value.trim()||`${st.meta.name||t("defName")}: ${t("expTitle")}`;msg("");location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body.slice(0,1800))}`});
 
 /* products */
-function renderProducts(){$("#products").innerHTML=data.products.map(p=>`<button type="button" data-pid="${esc(p.id)}" aria-pressed="${p.id===data.active}">${esc(p.meta.name||t("defName"))}<small>${progress(p,PHD)}%</small></button>`).join("")+`<button type="button" class="plus" data-new>+ ${t("addProduct")}</button>`}
+function renderProducts(){$("#products").innerHTML=data.products.map(p=>`<span class="prod"><button type="button" data-pid="${esc(p.id)}" aria-pressed="${p.id===data.active}">${esc(p.meta.name||t("defName"))}<small>${progress(p,PHD)}%</small></button>${p.meta.demo?`<a class="demo" href="${esc(p.meta.demo)}" target="_blank" rel="noopener" aria-label="${esc((p.meta.name||t("defName"))+": "+t("openDemo"))}">${t("demo")} ↗</a>`:""}</span>`).join("")+`<button type="button" class="plus" data-new>+ ${t("addProduct")}</button>`}
 function resetViews(){openNote=editNote=null;filt="";document.activeElement?.blur();setAskDel(false);$("#projMsg").textContent=$("#bakMsg").textContent="";$("#nb")?.remove();$("#en")?.remove()}
 function go(id){data.active=id;st=active(data);cur="p1";resetViews();save();render()}
 function setAskDel(v){askDel=v;$("#bDel").textContent=t(v?"delSure":"delProduct");$("#bDelNo").hidden=!v}
@@ -132,7 +133,7 @@ $("#notes").addEventListener("click",e=>{const b=e.target.closest("[data-ne]");i
   else if(a==="save"){const v=document.getElementById("en").value.trim();if(!v)return;const i=st.notes.findIndex(n=>n.id===id);if(i<0)return;const rec={...st.notes[i],text:v,tag:document.getElementById("enTag").value,editedAt:Date.now()};st.notes[i]=rec;editNote=null;save();renderNotes()}});
 $("#linkForm").addEventListener("submit",e=>{e.preventDefault();let u=$("#lU").value.trim();if(!/^https?:\/\//.test(u))u="https://"+u;const id=uid(),rec={title:$("#lT").value.trim(),url:u,note:$("#lN").value.trim(),ts:Date.now()};st.links.push({id,...rec});save();e.target.reset();renderLinks()});
 $("#links").addEventListener("click",e=>{const b=e.target.closest("[data-ldel]");if(!b)return;st.links=st.links.filter(l=>l.id!==b.dataset.ldel);save();renderLinks()});
-$("#projForm").addEventListener("submit",e=>{e.preventDefault();st.meta={name:$("#fName").value.trim(),pitch:$("#fPitch").value.trim(),roles:$("#fRoles").value.trim(),split:$("#fSplit").value.trim(),date:$("#fDate").value,repo:$("#fRepo").value.trim()};save();$("#projMsg").textContent=t("saved");document.activeElement?.blur();render()});
+$("#projForm").addEventListener("submit",e=>{e.preventDefault();st.meta={name:$("#fName").value.trim(),pitch:$("#fPitch").value.trim(),roles:$("#fRoles").value.trim(),split:$("#fSplit").value.trim(),date:$("#fDate").value,demo:link($("#fDemo").value),repo:link($("#fRepo").value)};save();$("#projMsg").textContent=t("saved");document.activeElement?.blur();render()});
 
 /* start */
 let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}

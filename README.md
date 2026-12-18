@@ -15,6 +15,7 @@ Planning a side project usually ends in scattered notes. I wanted one place that
 - **Several products:** add, switch and delete products, each with its own progress, notes and links
 - **Seven phases:** idea, validation, scope and MVP, build, launch, measure, showcase, with 32 prepared steps and room for your own
 - **Product journal:** decisions, ideas, weekly check-ins and user feedback, with filters, Markdown download and email
+- **Live demos:** a demo link beside every product, and a link to its code
 - **Project card:** pitch, target roles, launch date and countdown
 - **Backup:** download all products as one file and load it on another device
 

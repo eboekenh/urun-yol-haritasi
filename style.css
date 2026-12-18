@@ -91,3 +91,7 @@ header{padding-block:20px 8px!important}
 .sub h3{font-size:20px;margin-bottom:6px}
 .danger{color:light-dark(#b00045,#ff9cc0);border-color:currentColor}
 @media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{flex:none}}
+.prod{display:inline-flex;max-width:100%}
+.prod:has(.demo) button{border-radius:10px 0 0 10px}
+.demo{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:var(--card);color:var(--ink);font-weight:600;font-size:14px}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}.plinks:empty{display:none}.plinks a{color:var(--ink);font-weight:600;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
