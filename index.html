@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürün yol haritası</title>
+<meta name="description" content="Fikirden lansmana yedi aşama: birden fazla ürün için adımlar, kararlar ve notlar. Türkçe ve Almanca.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16h24' stroke='%2306222e' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff2e7e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="lang" role="group" aria-label="Dil / Sprache"><button data-lang="tr" aria-pressed="true">TR</button><button data-lang="de" aria-pressed="false">DE</button></div>
+  <div class="bar" id="products" role="group" data-al="products"></div>
+  <form id="newForm" hidden><input id="newName" data-ph="newName" data-al="newName" maxlength="80" required><button class="pri" type="submit" data-i="create">Oluştur</button><button type="button" id="newCancel" data-i="cancel">Vazgeç</button></form>
+  <div class="top" style="margin-top:18px">
+    <div><h1 id="pname"></h1><p class="pitch" id="ppitch"></p></div>
+    <div class="stats">
+      <div class="stat"><b id="sPct">0%</b><span data-i="done">tamamlandı</span></div>
+      <div class="stat"><b id="sStep">0/0</b><span data-i="steps">adım</span></div>
+      <div class="stat"><b id="sDays">?</b><span data-i="days">lansmana gün</span></div>
+    </div>
+  </div>
+  <div id="sync"></div>
+</header>
+
+<nav class="route" aria-label="Roadmap"><div class="line" id="route"></div></nav>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="road" aria-selected="true" data-i="tRoad">Yol haritası</button>
+    <button role="tab" data-t="log" aria-selected="false" data-i="tLog">Notlar ve kararlar</button>
+    <button role="tab" data-t="ins" aria-selected="false" data-i="tIns">Örnekler ve ilham</button>
+    <button role="tab" data-t="proj" aria-selected="false" data-i="tProj">Proje kartı</button>
+  </div>
+
+  <section class="panel on" id="road"><div class="card" id="phase"></div></section>
+
+  <section class="panel" id="log"><div class="card">
+    <h2 style="font-size:28px;margin-bottom:6px" data-i="logH">Ürün günlüğü</h2>
+    <p class="goal" data-i="logP"></p>
+    <form class="composer" id="noteForm">
+      <textarea id="noteIn" rows="3" data-ph="notePh" data-al="notePh"></textarea>
+      <div class="row"><select id="noteTag"></select><button class="pri" type="submit" data-i="addNote">Not ekle</button></div>
+    </form>
+    <details class="exp" id="exp">
+      <summary data-i="expH">Dışa aktar ve e-posta ile gönder</summary>
+      <p class="muted" style="margin:8px 0 0" data-i="expP"></p>
+      <div class="row">
+        <button type="button" id="bDl" data-i="dl">Markdown olarak indir</button>
+        <button type="button" id="bCopy" data-i="copy">Metni kopyala</button>
+      </div>
+      <div class="row">
+        <input id="mTo" type="email" data-ph="toPh" autocomplete="email">
+        <input id="mSub" data-ph="subPh">
+      </div>
+      <div class="row">
+        <button type="button" class="pri" id="bMail" data-i="mail"></button>
+      </div>
+      <div id="expMsg" class="muted" role="status"></div>
+    </details>
+    <div class="filters" id="filters"></div>
+    <div id="notes"></div>
+  </div></section>
+
+  <section class="panel" id="ins">
+    <h2 class="sec" style="margin-top:0" data-i="insH">Benzer araçlar ve örnek hikayeler</h2>
+    <p class="goal" data-i="insP"></p>
+    <div class="grid" id="exs"></div>
+    <h2 class="sec" data-i="ownH">Bizim bulduklarımız</h2>
+    <form class="card composer" id="linkForm">
+      <div class="row"><input id="lT" data-ph="lT" required><input id="lU" placeholder="https://…" required></div>
+      <div class="row"><input id="lN" data-ph="lN"><button class="pri" type="submit" data-i="add">Ekle</button></div>
+    </form>
+    <div class="grid" id="links" style="margin-top:14px"></div>
+  </section>
+
+  <section class="panel" id="proj"><div class="card">
+    <h2 style="font-size:28px;margin-bottom:6px" data-i="tProj">Proje kartı</h2>
+    <p class="goal" data-i="projP"></p>
+    <form class="form" id="projForm">
+      <label><span data-i="fName">Ürün adı</span><input id="fName"></label>
+      <label><span data-i="fPitch"></span><textarea id="fPitch" rows="2"></textarea></label>
+      <label><span data-i="fRoles"></span><textarea id="fRoles" rows="2"></textarea></label>
+      <label><span data-i="fSplit"></span><textarea id="fSplit" rows="2" data-ph="splitPh"></textarea></label>
+      <div class="row"><label><span data-i="fDate"></span><input type="date" id="fDate"></label><label><span data-i="fRepo"></span><input id="fRepo" placeholder="https://"></label></div>
+      <div class="row"><button class="pri" type="submit" data-i="save">Kaydet</button><span class="muted" id="projMsg" style="align-self:center"></span></div>
+    </form>
+    <div class="sub"><h3 data-i="backupH"></h3><p class="muted" data-i="backupP"></p>
+      <div class="add"><button type="button" id="bExp" data-i="bExp"></button><button type="button" id="bImp" data-i="bImp"></button><input type="file" id="impFile" accept="application/json,.json" hidden></div>
+      <p class="muted" id="bakMsg" role="status"></p></div>
+    <div class="sub"><p class="muted" style="margin-top:0" data-i="delHint"></p><div class="add" style="margin-top:0"><button type="button" class="danger" id="bDel" data-i="delProduct"></button><button type="button" id="bDelNo" data-i="cancel" hidden></button></div></div>
+  </div></section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
