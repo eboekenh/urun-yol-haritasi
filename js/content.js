@@ -1,10 +1,10 @@
 // All texts in Turkish and German, the six phases, and the example product.
 export const I18N={
 tr:{done:"tamamlandı",steps:"adım",days:"lansmana gün",tRoad:"Yol haritası",tLog:"Notlar ve kararlar",tIns:"Örnekler ve ilham",tProj:"Proje kartı",
-logH:"Ürün günlüğü",logP:"Kararlar, fikirler, haftalık check in ve öğrendikleriniz. Mülakatta anlatacağınız hikaye buradan çıkar.",notePh:"Bugün ne karar verdik, ne öğrendik?",addNote:"Not ekle",
+logH:"Ürün günlüğü",logP:"Kararlar, fikirler, haftalık check in ve öğrendikleriniz. Bir kararı neden verdiğinizi sonra buradan bulursunuz.",notePh:"Bugün ne karar verdik, ne öğrendik?",addNote:"Not ekle",
 expH:"Dışa aktar ve e-posta ile gönder",expP:"Seçili filtredeki notlar aktarılır (şu an seçili olan etiket).",dl:"Markdown olarak indir",copy:"Metni kopyala",toPh:"Alıcı e-posta adresi",subPh:"Konu",mail:"E-posta programında aç",
 insH:"Benzer araçlar ve örnek hikayeler",insP:"Bu uygulamayı kurarken bakılan örnekler. Kendi bulduklarınızı aşağıya ekleyin.",ownH:"Kendi bulduklarım",lT:"Başlık",lN:"Neden ilginç?",add:"Ekle",
-projP:"Başlıkta görünen bilgiler. Tek cümlelik pitch ve hedef roller, her kararı test etmek için pusulanız.",fName:"Ürün adı",fPitch:"Tek cümlelik pitch (kim için, hangi problemi çözüyor)",fRoles:"Hedef roller ve şirketler (ürün bunlara ne kanıtlıyor?)",fSplit:"Kim ne yapıyor",splitPh:"Örn. A: veri ve AI kısmı, B: arayüz ve kullanıcı görüşmeleri",fDate:"Lansman tarihi",fDemo:"Canlı demo linki",fRepo:"Kod linki (GitHub)",demo:"Demo",openDemo:"Demoyu aç",openCode:"Kodu aç",save:"Kaydet",saved:"Kaydedildi.",
+projP:"Başlıkta görünen bilgiler. Tek cümlelik pitch ve hedef kitle, her kararı test etmek için pusulanız.",fName:"Ürün adı",fPitch:"Tek cümlelik pitch (kim için, hangi problemi çözüyor)",fRoles:"Hedef kitle (ürün onlara ne kazandırıyor?)",fSplit:"Kim ne yapıyor",splitPh:"Örn. A: veri ve AI kısmı, B: arayüz ve kullanıcı görüşmeleri",fDate:"Lansman tarihi",fDemo:"Canlı demo linki",fRepo:"Kod linki (GitHub)",demo:"Demo",openDemo:"Demoyu aç",openCode:"Kodu aç",save:"Kaydet",saved:"Kaydedildi.",
 products:"Ürünler",addProduct:"Ürün ekle",newName:"Yeni ürünün adı",create:"Oluştur",delProduct:"Bu ürünü sil",delSure:"Evet, kalıcı olarak sil",delHint:"Ürün, notları ve adımlarıyla birlikte silinir. Geri alınamaz.",
 backupH:"Yedek",backupP:"Veriler yalnızca bu tarayıcıda durur. Başka bir cihaza geçmek ya da kaybetmemek için yedek dosyası indirin.",bExp:"Yedeği indir",bImp:"Yedeği yükle",impOk:"Eklenen ürün: ",impNo:"Bu dosya okunamadı. Buradan indirilmiş bir yedek seçin.",
 defName:"Adsız ürün",defPitch:"Proje kartından ürünün adını ve tek cümlelik pitchini yazın.",
@@ -15,10 +15,10 @@ expTitle:"Ürün günlüğü",copyOk:"Kopyalandı.",copyNo:"Kopyalanamadı.",
 needTo:"Geçerli bir alıcı adresi yazın.", noneToExp:"Aktarılacak not yok.",
 tags:{karar:"Karar",fikir:"Fikir",checkin:"Haftalık check in",ogrenme:"Öğrenme",geri:"Kullanıcı geri bildirimi"}},
 de:{done:"erledigt",steps:"Schritte",days:"Tage bis zum Launch",tRoad:"Roadmap",tLog:"Notizen und Entscheidungen",tIns:"Beispiele und Inspiration",tProj:"Projektkarte",
-logH:"Produkttagebuch",logP:"Entscheidungen, Ideen, wöchentlicher Check-in und Gelerntes. Daraus entsteht die Geschichte, die ihr im Vorstellungsgespräch erzählt.",notePh:"Was haben wir heute entschieden oder gelernt?",addNote:"Notiz hinzufügen",
+logH:"Produkttagebuch",logP:"Entscheidungen, Ideen, wöchentlicher Check-in und Gelerntes. So bleibt nachvollziehbar, warum ihr etwas entschieden habt.",notePh:"Was haben wir heute entschieden oder gelernt?",addNote:"Notiz hinzufügen",
 expH:"Exportieren und per E-Mail senden",expP:"Exportiert werden die Notizen im aktuell gewählten Filter.",dl:"Als Markdown herunterladen",copy:"Text kopieren",toPh:"E-Mail-Adresse des Empfängers",subPh:"Betreff",mail:"Im Mailprogramm öffnen",
 insH:"Ähnliche Tools und Beispielgeschichten",insP:"Beispiele, die beim Bau dieser App angeschaut wurden. Eigene Funde unten ergänzen.",ownH:"Eigene Funde",lT:"Titel",lN:"Warum interessant?",add:"Hinzufügen",
-projP:"Diese Angaben stehen oben im Kopf. Pitch in einem Satz und Zielrollen sind euer Kompass für jede Entscheidung.",fName:"Produktname",fPitch:"Pitch in einem Satz (für wen, welches Problem)",fRoles:"Zielrollen und Unternehmen (was beweist das Produkt ihnen?)",fSplit:"Wer macht was",splitPh:"z. B. A: Daten und KI, B: Oberfläche und Nutzerinterviews",fDate:"Launchdatum",fDemo:"Link zur Live Demo",fRepo:"Link zum Code (GitHub)",demo:"Demo",openDemo:"Demo öffnen",openCode:"Code öffnen",save:"Speichern",saved:"Gespeichert.",
+projP:"Diese Angaben stehen oben im Kopf. Pitch in einem Satz und Zielgruppe sind euer Kompass für jede Entscheidung.",fName:"Produktname",fPitch:"Pitch in einem Satz (für wen, welches Problem)",fRoles:"Zielgruppe (was bringt ihr das Produkt?)",fSplit:"Wer macht was",splitPh:"z. B. A: Daten und KI, B: Oberfläche und Nutzerinterviews",fDate:"Launchdatum",fDemo:"Link zur Live Demo",fRepo:"Link zum Code (GitHub)",demo:"Demo",openDemo:"Demo öffnen",openCode:"Code öffnen",save:"Speichern",saved:"Gespeichert.",
 products:"Produkte",addProduct:"Produkt hinzufügen",newName:"Name des neuen Produkts",create:"Anlegen",delProduct:"Dieses Produkt löschen",delSure:"Ja, endgültig löschen",delHint:"Das Produkt wird mit allen Notizen und Schritten gelöscht. Das lässt sich nicht rückgängig machen.",
 backupH:"Sicherung",backupP:"Die Daten liegen nur in diesem Browser. Für ein anderes Gerät oder zur Sicherheit eine Sicherungsdatei herunterladen.",bExp:"Sicherung herunterladen",bImp:"Sicherung laden",impOk:"Hinzugefügte Produkte: ",impNo:"Diese Datei konnte nicht gelesen werden. Bitte eine hier erstellte Sicherung wählen.",
 defName:"Produkt ohne Namen",defPitch:"Namen und Pitch in einem Satz in der Projektkarte eintragen.",
@@ -31,9 +31,9 @@ tags:{karar:"Entscheidung",fikir:"Idee",checkin:"Wöchentlicher Check-in",ogrenm
 export const TAGS=["karar","fikir","checkin","ogrenme","geri"];
 
 export const PHD=[
-{id:"p1",t:["Fikir ve ekip","Idee und Team"],g:["Kendi yaşadığınız bir problemi seçin ve hedef işlerle eşleyin.","Wählt ein Problem, das ihr selbst kennt, und verknüpft es mit euren Zieljobs."],s:[
+{id:"p1",t:["Fikir ve ekip","Idee und Team"],g:["Kendi yaşadığınız bir problemi seçin ve kimin için çözdüğünüzü netleştirin.","Wählt ein Problem, das ihr selbst kennt, und klärt, für wen ihr es löst."],s:[
 [["Problemi yazın","Kendi yaşadığınız ya da yakından bildiğiniz bir sorun motivasyonu canlı tutar."],["Problem aufschreiben","Ein Problem, das ihr selbst erlebt habt, hält die Motivation hoch."]],
-[["Hedef iş ilanlarından 5 tane toplayın","İlanlarda tekrar eden becerileri listeleyin; ürün bunları kanıtlamalı."],["5 Zielstellenanzeigen sammeln","Wiederkehrende Skills notieren; das Produkt soll genau sie belegen."]],
+[["Hedef kitleyi tanımlayın","Bu sorunu kim, ne zaman ve ne sıklıkta yaşıyor?"],["Zielgruppe beschreiben","Wer hat das Problem, wann und wie oft?"]],
 [["Rolleri ve karar kuralını netleştirin","Kim neyin sahibi, anlaşmazlıkta kim karar veriyor?"],["Rollen und Entscheidungsregel klären","Wer verantwortet was, wer entscheidet bei Uneinigkeit?"]],
 [["Haftalık ritim belirleyin","Sabit bir check in günü ve haftalık saat bütçesi."],["Wochenrhythmus festlegen","Fester Check-in-Tag und ein Stundenbudget pro Woche."]],
 [["Fikir ve kod sahipliğini konuşun","Repo kimde, lisans ne, proje biterse ne olur? Yazılı kalsın."],["Rechte an Idee und Code besprechen","Wem gehört das Repo, welche Lizenz, was passiert bei Projektende? Schriftlich festhalten."]]]},
@@ -46,9 +46,9 @@ export const PHD=[
 [["Tek çekirdek özelliği seçin","Kullanıcının ilk 2 dakikada değer gördüğü akış."],["Eine Kernfunktion wählen","Der Ablauf, der in den ersten 2 Minuten Nutzen zeigt."]],
 [["Yapmayacaklarımız listesi","Kapsamı korumanın en kolay yolu."],["Liste: Was wir nicht bauen","Der einfachste Schutz für den Umfang."]],
 [["Basit taslak ya da wireframe","Kağıt da olur; herkes aynı ekranı görsün."],["Einfache Skizze oder Wireframe","Papier reicht; alle sollen denselben Screen vor Augen haben."]],
-[["Teknoloji seçimi ve gerekçesi","Hedef ilanlardaki yığına yakın olması avantaj."],["Technologiewahl mit Begründung","Nähe zum Stack der Zielanzeigen ist ein Vorteil."]],
+[["Teknoloji seçimi ve gerekçesi","Ekibin bildiği ve bakımı kolay olan araçlar avantaj."],["Technologiewahl mit Begründung","Werkzeuge, die das Team kennt und leicht pflegen kann, sind ein Vorteil."]],
 [["4 ile 6 haftalık sprint planı","Bir ayda ilk prototip, sonra geri bildirimle iterasyon."],["Sprintplan für 4 bis 6 Wochen","Erster Prototyp in einem Monat, dann Iteration mit Feedback."]]]},
-{id:"p4",t:["Kurulum","Bauen"],g:["İşveren gözüyle temiz, çalışan ve belgelenmiş bir ürün.","Ein sauberes, laufendes und dokumentiertes Produkt aus Arbeitgebersicht."],s:[
+{id:"p4",t:["Kurulum","Bauen"],g:["Temiz, çalışan ve belgelenmiş bir ürün.","Ein sauberes, laufendes und dokumentiertes Produkt."],s:[
 [["Repo, issue panosu ve branch kuralları","Pull request ile çalışın; her değişikliğin nedeni görünsün."],["Repo, Issue Board und Branchregeln","Mit Pull Requests arbeiten, damit der Grund jeder Änderung sichtbar ist."]],
 [["İlk günden canlıya alın","Erken deploy sonra sürpriz yaşatmaz."],["Ab dem ersten Tag deployen","Frühes Deployment erspart spätere Überraschungen."]],
 [["Gerçek ürün detayları","Giriş, veri saklama, hatalı girdi, boş durumlar. Oyuncak ile ürünü ayıran şey."],["Echte Produktdetails","Login, Datenspeicherung, falsche Eingaben, leere Zustände. Das trennt Spielzeug von Produkt."]],
@@ -56,29 +56,25 @@ export const PHD=[
 [["README ve mimari şeması","Ne, neden, nasıl çalıştırılır, ekran görüntüsü."],["README und Architekturskizze","Was, warum, wie starten, Screenshot."]]]},
 {id:"p5",t:["Lansman","Launch"],g:["Ürünü insanların önüne koyun.","Bringt das Produkt zu den Menschen."],s:[
 [["Landing page ve 60 saniyelik demo video","Ekran görüntüsü ve net bir çağrı."],["Landingpage und 60 Sekunden Demovideo","Screenshot und ein klarer Call to Action."]],
-[["İlk 1 ile 2 gerçek kullanıcı","Birkaç gerçek kullanıcı bile hikayeyi değiştirir."],["Die ersten 1 bis 2 echten Nutzer","Schon wenige echte Nutzer verändern die Geschichte."]],
+[["İlk 1 ile 2 gerçek kullanıcı","Birkaç gerçek kullanıcı bile neyin eksik olduğunu gösterir."],["Die ersten 1 bis 2 echten Nutzer","Schon wenige echte Nutzer zeigen, was noch fehlt."]],
 [["Paylaşım kanalları","LinkedIn, Product Hunt, Reddit, ilgili topluluklar."],["Kanäle zum Teilen","LinkedIn, Product Hunt, Reddit, passende Communities."]],
 [["Geri bildirim kanalı","Form, e-posta ya da public roadmap."],["Feedbackkanal","Formular, E-Mail oder öffentliche Roadmap."]]]},
 {id:"p6",t:["Ölç ve geliştir","Messen und verbessern"],g:["Veriyle karar verip değişiklikleri kayda geçirin.","Mit Daten entscheiden und Änderungen festhalten."],s:[
 [["Basit analitik ekleyin","Kaç kişi geldi, kaçı çekirdek akışı bitirdi?"],["Einfache Analytics einbauen","Wie viele kamen, wie viele haben den Kernablauf abgeschlossen?"]],
 [["Geri bildirimden 2 iterasyon","Ne öğrendiniz, ne değiştirdiniz? Günlüğe yazın."],["2 Iterationen aus Feedback","Was gelernt, was geändert? Ins Tagebuch schreiben."]],
-[["Changelog tutun","Sürekliliği ve ürün düşüncesini gösterir."],["Changelog führen","Zeigt Kontinuität und Produktdenken."]]]}];
+[["Changelog tutun","Neyin ne zaman ve neden değiştiği görünür kalır."],["Changelog führen","So bleibt sichtbar, was sich wann und warum geändert hat."]]]}];
 export const EX=[
 [["Hikaye","Geschichte"],["Jots: iki arkadaşın 3 ayda kurduğu ürün","Jots: Produkt zweier Freunde in 3 Monaten"],"https://dev.to/loicboset/i-built-a-side-project-with-a-friend-and-its-way-better-than-working-alone-1md5",["Bootcampte tanışan iki kişi kendi problemini çözen bir araç kurup Product Hunt üzerinde yayınladı.","Zwei Bootcampbekannte bauten ein Tool für ihr eigenes Problem und launchten es auf Product Hunt."]],
-[["Hikaye","Geschichte"],["Side project ile PM kariyerine geçiş","Mit einem Side Project ins Produktmanagement"],"https://medium.com/swlh/starting-a-side-project-to-launch-your-product-management-career-1fb5bd6d61d9",["Mühendislikten ürün yönetimine geçen biri; ekip kurma, anket ve demo süreci.","Wechsel vom Engineering ins PM: Team, Umfrage und Demo."]],
-[["Rehber","Leitfaden"],["İşverenleri etkileyen side project","Side Projects, die Arbeitgeber überzeugen"],"https://dev.to/coderbyte/how-to-build-a-side-project-that-will-impress-future-employers-nl2",["Bir ayda prototip, sonra geri bildirimle iterasyon önerisi.","Prototyp in einem Monat, danach Iteration mit Feedback."]],
-[["Rehber","Leitfaden"],["Side project ile iş teklifine","Vom Side Project zum Jobangebot"],"https://www.dice.com/career-advice/essential-steps-for-turning-side-projects-into-job-offers",["Proje seçme, kurma ve tanıtma adımları.","Schritte zum Auswählen, Bauen und Bewerben eines Projekts."]],
 [["Benzer araç","Ähnliches Tool"],["LaunchFlow","LaunchFlow"],"https://www.producthunt.com/products/launchflow-3/makers",["Aşamalı lansman yol haritası, ilerleme takibi ve aşama notları.","Launchroadmap in Phasen mit Fortschritt und Notizen."]],
 [["Benzer araç","Ähnliches Tool"],["FocusMap","FocusMap"],"https://www.producthunt.com/products/focusmap",["Görevleri tek tıkla public roadmap yapıp kullanıcı oyu toplama.","Aufgaben per Klick zur öffentlichen Roadmap mit Nutzerabstimmung."]],
-[["Benzer araç","Ähnliches Tool"],["IndieRoadmaps","IndieRoadmaps"],"https://www.producthunt.com/products/indieroadmaps",["Indie maker'lar için public roadmap ve özellik oylaması.","Öffentliche Roadmap und Featurevoting für Indie Maker."]],
-[["Benzer araç","Ähnliches Tool"],["Projects2Jobs AI","Projects2Jobs AI"],"https://www.producthunt.com/products/projects2jobs-ai",["CV ve hedef role göre eksikleri kapatan proje önerileri.","Projektvorschläge, die Lücken zwischen Lebenslauf und Zielrolle schließen."]]];
+[["Benzer araç","Ähnliches Tool"],["IndieRoadmaps","IndieRoadmaps"],"https://www.producthunt.com/products/indieroadmaps",["Indie maker'lar için public roadmap ve özellik oylaması.","Öffentliche Roadmap und Featurevoting für Indie Maker."]]];
 
 // Shown on the first visit so that the roadmap is not empty. Nothing here is a result: the steps are open.
-export const EXAMPLE=l=>l==="de"?{meta:{name:"Vier Rechenarten (Beispiel)",pitch:"Eine Lernapp für Kinder, die Einmaleins und schriftliches Rechnen so erklärt, wie es im jeweiligen Land unterrichtet wird.",roles:"Junior Product Owner, Product Manager (EdTech)",split:"",date:"",repo:""},
+export const EXAMPLE=l=>l==="de"?{meta:{name:"Vier Rechenarten (Beispiel)",pitch:"Eine Lernapp für Kinder, die Einmaleins und schriftliches Rechnen so erklärt, wie es im jeweiligen Land unterrichtet wird.",roles:"Grundschulkinder, ihre Eltern und Lehrkräfte",split:"",date:"",repo:""},
  steps:{p1s1:{done:true},p3s2:{done:true,note:"Keine Konten, keine Werbung, keine Ranglisten, keine Brüche in Version 1."}},
  custom:[{ph:"p2",t:"Deutsche und türkische Rechenwege von je einer Lehrkraft prüfen lassen"}],
  notes:[{tag:"fikir",text:"Mit der Division beginnen: Dort unterscheiden sich die Schreibweisen in Deutschland, der Türkei und England am stärksten."}]}
-:{meta:{name:"Dört işlem (örnek)",pitch:"Çarpım tablosunu ve yazılı işlemleri, her ülkede okulda öğretildiği gibi anlatan bir çocuk uygulaması.",roles:"Junior Product Owner, Product Manager (EdTech)",split:"",date:"",repo:""},
+:{meta:{name:"Dört işlem (örnek)",pitch:"Çarpım tablosunu ve yazılı işlemleri, her ülkede okulda öğretildiği gibi anlatan bir çocuk uygulaması.",roles:"İlkokul çocukları, aileleri ve öğretmenleri",split:"",date:"",repo:""},
  steps:{p1s1:{done:true},p3s2:{done:true,note:"İlk sürümde hesap, reklam, sıralama ve kesirler yok."}},
  custom:[{ph:"p2",t:"Alman ve Türk yöntemlerini birer öğretmene onaylatmak"}],
  notes:[{tag:"fikir",text:"Bölme ile başlamak: Almanya, Türkiye ve İngiltere'deki yazım en çok burada ayrılıyor."}]};
