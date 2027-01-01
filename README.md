@@ -1,6 +1,6 @@
 # Ürün Yol Haritası (product roadmap)
 
-A small web app that takes a product from idea to launch in seven phases. I use it to plan my own products, and one copy can hold several of them.
+A small web app that takes a product from idea to launch in six phases. I use it to plan my own products, and one copy can hold several of them.
 
 **Live demo:** https://urun-yol-haritasi.netlify.app/
 
@@ -13,7 +13,7 @@ Planning a side project usually ends in scattered notes. I wanted one place that
 ## What it does
 
 - **Several products:** add, switch and delete products, each with its own progress, notes and links
-- **Seven phases:** idea, validation, scope and MVP, build, launch, measure, showcase, with 32 prepared steps and room for your own
+- **Six phases:** idea, validation, scope and MVP, build, launch, measure, with 26 prepared steps and room for your own
 - **Product journal:** decisions, ideas, weekly check-ins and user feedback, with filters, Markdown download and email
 - **Live demos:** a demo link beside every product, and a link to its code
 - **Project card:** pitch, target roles, launch date and countdown

@@ -1,4 +1,4 @@
-// All texts in Turkish and German, the seven phases, and the example product.
+// All texts in Turkish and German, the six phases, and the example product.
 export const I18N={
 tr:{done:"tamamlandı",steps:"adım",days:"lansmana gün",tRoad:"Yol haritası",tLog:"Notlar ve kararlar",tIns:"Örnekler ve ilham",tProj:"Proje kartı",
 logH:"Ürün günlüğü",logP:"Kararlar, fikirler, haftalık check in ve öğrendikleriniz. Mülakatta anlatacağınız hikaye buradan çıkar.",notePh:"Bugün ne karar verdik, ne öğrendik?",addNote:"Not ekle",
@@ -62,14 +62,7 @@ export const PHD=[
 {id:"p6",t:["Ölç ve geliştir","Messen und verbessern"],g:["Veriyle karar verip değişiklikleri kayda geçirin.","Mit Daten entscheiden und Änderungen festhalten."],s:[
 [["Basit analitik ekleyin","Kaç kişi geldi, kaçı çekirdek akışı bitirdi?"],["Einfache Analytics einbauen","Wie viele kamen, wie viele haben den Kernablauf abgeschlossen?"]],
 [["Geri bildirimden 2 iterasyon","Ne öğrendiniz, ne değiştirdiniz? Günlüğe yazın."],["2 Iterationen aus Feedback","Was gelernt, was geändert? Ins Tagebuch schreiben."]],
-[["Changelog tutun","Sürekliliği ve ürün düşüncesini gösterir."],["Changelog führen","Zeigt Kontinuität und Produktdenken."]]]},
-{id:"p7",t:["İşverene vitrin","Schaufenster für Arbeitgeber"],g:["Ürünü işe alım kanıtına çevirin.","Macht aus dem Produkt einen Nachweis für Bewerbungen."],s:[
-[["Case study yazın","Problem, süreç, kararlar, sonuçlar, öğrenilenler."],["Case Study schreiben","Problem, Prozess, Entscheidungen, Ergebnisse, Learnings."]],
-[["CV satırı: sonuç odaklı","Fiil + ne yaptınız + ölçülebilir sonuç."],["Lebenslaufzeile mit Ergebnis","Verb + was ihr gemacht habt + messbares Ergebnis."]],
-[["LinkedIn duyurusu ve build in public özeti","Süreci paylaşmak ağ etkisi yaratır."],["LinkedIn Post und Build in Public Zusammenfassung","Den Prozess teilen schafft Netzwerkeffekte."]],
-[["Mülakat hikayeleri (STAR)","Bir anlaşmazlık, bir teknik karar, bir başarısızlık."],["Interviewgeschichten (STAR)","Ein Konflikt, eine technische Entscheidung, ein Scheitern."]],
-[["GitHub profilinde sabitleyin","Repoyu pinleyin, demo linkini en üste koyun."],["Im GitHub Profil anpinnen","Repo pinnen, Demolink ganz oben."]],
-[["Hedef şirketlere ürünle başvurun","Başvuruda ürün linki ve onlara ne kanıtladığı."],["Mit dem Produkt bewerben","Produktlink in die Bewerbung und was es dem Unternehmen beweist."]]]}];
+[["Changelog tutun","Sürekliliği ve ürün düşüncesini gösterir."],["Changelog führen","Zeigt Kontinuität und Produktdenken."]]]}];
 export const EX=[
 [["Hikaye","Geschichte"],["Jots: iki arkadaşın 3 ayda kurduğu ürün","Jots: Produkt zweier Freunde in 3 Monaten"],"https://dev.to/loicboset/i-built-a-side-project-with-a-friend-and-its-way-better-than-working-alone-1md5",["Bootcampte tanışan iki kişi kendi problemini çözen bir araç kurup Product Hunt üzerinde yayınladı.","Zwei Bootcampbekannte bauten ein Tool für ihr eigenes Problem und launchten es auf Product Hunt."]],
 [["Hikaye","Geschichte"],["Side project ile PM kariyerine geçiş","Mit einem Side Project ins Produktmanagement"],"https://medium.com/swlh/starting-a-side-project-to-launch-your-product-management-career-1fb5bd6d61d9",["Mühendislikten ürün yönetimine geçen biri; ekip kurma, anket ve demo süreci.","Wechsel vom Engineering ins PM: Team, Umfrage und Demo."]],

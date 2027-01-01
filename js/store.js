@@ -53,6 +53,8 @@ export function merge(d,backup){
 
 export function progress(p,phases){
   const ids=phases.flatMap(f=>f.s.map((_,i)=>`${f.id}s${i+1}`));
-  const all=ids.length+p.custom.length,done=ids.filter(i=>p.steps[i]?.done).length+p.custom.filter(c=>c.done).length;
+  // Own steps saved in a phase that no longer exists stay in the data but do not count.
+  const own=p.custom.filter(c=>phases.some(f=>f.id===c.ph));
+  const all=ids.length+own.length,done=ids.filter(i=>p.steps[i]?.done).length+own.filter(c=>c.done).length;
   return all?Math.round(done/all*100):0;
 }

@@ -36,6 +36,10 @@ test("progress counts own steps too",()=>{
   const n=PHD.flatMap(p=>p.s).length,p=newProduct({steps:{p1s1:{done:true}},custom:[{ph:"p1",t:"x",done:true}]});
   assert.equal(progress(p,PHD),Math.round(2/(n+1)*100));
 });
+test("steps saved in a removed phase do not change the progress",()=>{
+  const p=newProduct({steps:{p7s1:{done:true}},custom:[{ph:"p7",t:"x",done:true}]});
+  assert.equal(progress(p,PHD),0);assert.equal(p.custom.length,1);
+});
 test("Turkish and German have the same texts",()=>{
   assert.deepEqual(Object.keys(I18N.tr).sort(),Object.keys(I18N.de).sort());
   for(const p of PHD)for(const s of p.s)assert.equal(s.length,2);
