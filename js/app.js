@@ -19,6 +19,7 @@ const dt=ts=>new Date(ts).toLocaleString(L==="de"?"de-DE":"tr-TR",{dateStyle:"me
 
 function applyStatic(){
   document.documentElement.lang=L;
+  document.title=L==="de"?"Produkt-Roadmap":"Ürün yol haritası";
   document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
   document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
