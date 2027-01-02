@@ -2,7 +2,7 @@
 
 A small web app that takes a product from idea to launch in six phases. I use it to plan my own products, and one copy can hold several of them.
 
-**Live demo:** https://urun-yol-haritasi.netlify.app/
+**Live demo:** https://produkt-roadmap.netlify.app/
 
 **Interface:** Turkish and German
 
